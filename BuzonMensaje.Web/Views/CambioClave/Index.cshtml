@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Cambio clave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<br />
+<form asp-action="RegresarBandeja" asp-controller="CambioClave" method="post">
+    <button type="submit" class="btn btn-info btn-sm">Regresar a bandeja</button>
+</form>
+<hr />
+
+<div class="card bg-secondary mb-3" style="max-width: 20rem;">
+    <div class="card-header"><h4 class="text-success">Cambio de clave</h4></div>
+    <div class="card-body">
+        <p class="text-danger">@TempData["MsjCambioClave"]</p>
+        <form id="frmClaveValidada" class="login-form form-validate" asp-action="CambiarClave" asp-controller="CambioClave" method="post">
+            <input type="password" id="passwordActual" name="passwordActual" class="form-control" placeholder="Clave actual" required="true"><p />
+            <input type="password" id="passwordNuevo1" name="passwordNuevo1" class="form-control" placeholder="Clave nueva" required="true"><p />
+            <input type="password" id="passwordNuevo2" name="passwordNuevo2" class="form-control" placeholder="Repetir clave nueva" required="true"><p />
+            @if (ViewBag.Email != null)
+            {
+                <button type="submit" class="btn btnGuardarCambioClave btn-primary btn-sm">Cambiar clave</button>
+            }
+            <input type="hidden" id="encryptedPasswordActual" name="encryptedPasswordActual" required="true" />
+            <input type="hidden" id="encryptedPasswordNuevo1" name="encryptedPasswordNuevo1" required="true" />
+            <input type="hidden" id="encryptedPasswordNuevo2" name="encryptedPasswordNuevo2" required="true" />
+        </form>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Bandeja";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model IEnumerable<BuzonMensaje.Web.Entities.MensajeEntity>
+
+<script>
+    // Función para refrescar la página
+    function refreshPage() {
+        window.location.reload();
+    }
+
+    // Configura el refresco cada 15 minutos (900000 milisegundos)
+    setInterval(refreshPage, 900000);
+</script>
+
+<br />
+<form id="frmCambioClave" asp-action="LanzarCambioClave" asp-controller="Bandeja" method="post">
+    <button type="submit" class="btn btn-info btn-sm">Cambiar clave</button>
+</form>
+<hr />
+
+<form asp-action="FiltrarMensajes" asp-controller="Bandeja" method="get">
+    <input type="text" name="filtro" />
+    <button type="submit" class="btn btn-primary btn-sm">Buscar</button>
+</form>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Fecha y hora</th>
+            <th scope="col">De</th>
+            <th scope="col">Asunto</th>      
+            <th scope="col">Estado</th>
+            <th scope="col"> </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr class="table-active">
+                <th scope="row">@m.FechaHora</th>
+                <td>@m.EmailDe</td>
+                <td>@m.Asunto</td>
+                <td>
+                    @if (m.Leido == true)
+                    {
+                        <span class="badge rounded-pill bg-success">REVISADO</span>
+                    }
+                    else
+                    {
+                        <span class="badge rounded-pill bg-warning">REVISAR</span>
+                    }
+                </td>
+                <td>
+                    <button type="button" class="btn btnDetalles btn-primary btn-sm" data-id="@m.ID,@m.MensajeUsuarioID,@m.Destino,@m.Leido">Ver</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        if (i == ViewBag.CurrentPage)
+        {
+            <strong>@i</strong>
+        }
+        else
+        {
+            <a asp-action="Index" asp-route-page="@i">@i</a>
+        }
+    }
+</div>
+
+<!-- Modal Detalle -->
+<div class="modal fade" id="myModal" tabindex="-1" data-backdrop="static" data-keyboard="false" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">Detalle del Mensaje</h5>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btnCerrar btn-danger btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

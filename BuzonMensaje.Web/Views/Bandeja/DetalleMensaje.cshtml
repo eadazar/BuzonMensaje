@@ -1,0 +1,24 @@
+﻿@using BuzonMensaje.Web.Entities
+
+@model BuzonMensaje.Web.Entities.MensajeEntity
+
+<h7>@Model.FechaHora</h7><br />
+<h7>De: @Model.EmailDe</h7><br />
+<h7>Asunto: @Model.Asunto</h7>
+<hr />
+@Html.Raw(Model.Contenido)
+<hr />
+@* @foreach (var m in Model.RutasAdjunto)
+{
+    var partesRuta = @m.Split('/');
+    var nombre = partesRuta[partesRuta.Length - 1];
+    <a href=@m download=@nombre>@nombre</a>
+    <br />
+} *@
+@foreach (var m in Model.RutasAdjunto)
+{
+    var partesRuta = @m.Split('/');
+    var nombre = partesRuta[partesRuta.Length - 1];
+    <a href="@Url.Action("DownloadFiles", "Bandeja", new { rutaArchivo = @m, nombreArchivo = @nombre })">@nombre</a>
+    <br />
+}

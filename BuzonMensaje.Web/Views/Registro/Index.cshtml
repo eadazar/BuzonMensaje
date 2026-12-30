@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Registro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model List<BuzonMensaje.Web.Models.APLICACION>
+
+<div class="contenedor">
+    <div class="columna">
+        <h3 class="text-success">Bienvenido al registro de usuarios!</h3>
+        <p>En esta opción podrás crear usuarios para la aplicación de Buzón de Mensajes.</p>
+    </div>
+    <div class="columna">
+        <div class="card bg-secondary mb-3" style="max-width: 20rem;">
+            <div class="card-header"><h4 class="text-info">Registro de Usuario</h4></div>
+            <div class="card-body">
+                <p class="card-text">Ingrese los datos</p>
+                @if (TempData["Mensaje"] != null)
+                {
+                    <p class="text-danger">@TempData["Mensaje"]</p>
+                }
+                <form id="frmValidado" asp-action="Registrar" asp-controller="Registro" method="post">
+
+                    <select id="aplicacionSelect" class="form-control" name="aplicacionId" hidden="true">
+                        @foreach (var aplicacion in Model)
+                        {
+                            <option value="@aplicacion.ID">@aplicacion.NOMBRE</option>
+                        }
+                    </select>
+
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Usuario" required="true"><p />
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Clave" required="true"><p />
+                    <input type="text" id="email" name="email" class="form-control" placeholder="Email" required="true"><p />
+                    <label class="form-check-label" for="interno">
+                        Usuario interno
+                    </label>
+                    <input type="checkbox" id="interno" name="interno" class="form-check-input" value="true"><p />
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <input type="hidden" id="encryptedPassword" name="encryptedPassword" required="true" />
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
